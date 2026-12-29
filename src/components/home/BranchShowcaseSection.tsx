@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MembershipBenefitsIcons } from "./MembershipBenefitsIcons";
+import { assetPath } from "@/lib/assetPath";
 
 export interface BranchShowcaseSectionProps {
   imageSrc?: string;
@@ -18,7 +19,7 @@ export interface BranchShowcaseSectionProps {
  * #4b443d overlay, centered header and subtext, 3 benefit icons, and a CTA button.
  */
 export function BranchShowcaseSection({
-  imageSrc = "/images/branch-lobby.jpg",
+  imageSrc = assetPath("/images/branch-lobby.jpg"),
   imageAlt = "Modern credit union branch interior with orange transaction kiosks and welcome desk",
   heading = "Becoming a member is easy",
   subtext = "If you live, work, worship or attend school in Washington, simply open a savings account, deposit $5 and voila! You're now entitled to great benefits including:",

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { assetPath } from "@/lib/assetPath";
 
 export interface MountainBannerSectionProps {
   imageSrc?: string;
@@ -17,7 +18,7 @@ export interface MountainBannerSectionProps {
  * with a deep semi-transparent #4b443d overlay, centered copy, and a CTA button.
  */
 export function MountainBannerSection({
-  imageSrc = "/images/mountain-vista.jpg",
+  imageSrc = assetPath("/images/mountain-vista.jpg"),
   imageAlt = "Scenic mountain ridge with evergreen trees and a snow-capped peak in the distance",
   heading = "Join Solarity today",
   description = "Joining is easy and we're here to help! When you become a member, you unlock savings on a vast range of products and services that make doing your banking faster, easier and better.",

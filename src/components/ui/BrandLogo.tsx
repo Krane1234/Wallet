@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetPath } from "@/lib/assetPath";
 
 interface BrandLogoProps {
   variant?: "default" | "light";
@@ -31,7 +32,7 @@ export function BrandLogo({
       aria-label="Solarity Credit Union"
     >
       <Image
-        src="/images/solarity-logo.png"
+        src={assetPath("/images/solarity-logo.png")}
         alt="Solarity Credit Union"
         width={w}
         height={h}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { assetPath } from "@/lib/assetPath";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AccountsSidebar } from "./AccountsSidebar";
 import { AccountSummaryPanel } from "./AccountSummaryPanel";
@@ -119,7 +120,7 @@ export function DashboardShell() {
         {/* Background photo */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/images/dashboard-bg.jpg"
+            src={assetPath("/images/dashboard-bg.jpg")}
             alt=""
             fill
             className="object-cover object-center"

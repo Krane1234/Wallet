@@ -1,6 +1,7 @@
 import { FeatureHighlightCard } from "./FeatureHighlightCard";
 import type { FeatureHighlightItem } from "./FeatureHighlightCard";
 import { SolarityDebitCardArt } from "./SolarityDebitCardArt";
+import { assetPath } from "@/lib/assetPath";
 
 const DEFAULT_FEATURES: readonly FeatureHighlightItem[] = [
   {
@@ -11,7 +12,7 @@ const DEFAULT_FEATURES: readonly FeatureHighlightItem[] = [
     linkText: "home loan",
     linkHref: "#home-loans",
     descriptionAfterLink: " designed to fit your plans with no surprises.",
-    imageSrc: "/images/features/feature-1.webp",
+    imageSrc: assetPath("/images/features/feature-1.webp"),
     imageAlt:
       "Smiling couple sitting on a sunny front porch beside blooming blue hydrangeas",
     placeholderBgClass: "bg-gradient-to-br from-slate-200 via-sky-100 to-teal-100",
@@ -25,7 +26,7 @@ const DEFAULT_FEATURES: readonly FeatureHighlightItem[] = [
     linkHref: "#auto-rv-loans",
     descriptionAfterLink:
       " offer competitive USD rates and flexible monthly terms.",
-    imageSrc: "/images/features/feature-2.jpg",
+    imageSrc: assetPath("/images/features/feature-2.jpg"),
     imageAlt:
       "Travel trailer and pickup truck parked at a scenic mountain overlook at sunset",
     placeholderBgClass:
@@ -54,7 +55,7 @@ const DEFAULT_FEATURES: readonly FeatureHighlightItem[] = [
     linkHref: "#business-banking",
     descriptionAfterLink:
       " tailored to keep your operations running smoothly.",
-    imageSrc: "/images/features/feature-4.webp",
+    imageSrc: assetPath("/images/features/feature-4.webp"),
     imageAlt:
       "Tree-lined residential neighborhood with two-story homes under a clear blue sky",
     placeholderBgClass:

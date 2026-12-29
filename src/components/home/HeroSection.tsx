@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { assetPath } from "@/lib/assetPath";
 
 export interface HeroSectionProps {
   imageSrc?: string;
@@ -15,7 +16,7 @@ export interface HeroSectionProps {
  * Content is vertically and horizontally centered with a subtle scrim for legibility.
  */
 export function HeroSection({
-  imageSrc = "/images/hero-home.jpg",
+  imageSrc = assetPath("/images/hero-home.jpg"),
   imageAlt = "Warm fireplace with cozy wool socks resting on the hearth at home",
   title = "Low down payment, no PMI",
   subtitle = "Afford more home with an adjustable-rate mortgage",

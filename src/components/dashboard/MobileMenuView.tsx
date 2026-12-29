@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { signOutClient } from "@/lib/clientAuth";
 import {
   ArrowLeftRight,
   ArrowUpDown,
@@ -265,16 +266,12 @@ export function MobileMenuView({
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [isAccountsExpanded, setIsAccountsExpanded] = useState(true);
 
-  async function handleSignOut() {
+  function handleSignOut() {
     if (isSigningOut) return;
     setIsSigningOut(true);
-    try {
-      await fetch("/api/auth/logout", { method: "POST" });
-    } finally {
-      setIsSigningOut(false);
-      router.push("/");
-      router.refresh();
-    }
+    signOutClient();
+    setIsSigningOut(false);
+    router.push("/");
   }
   const [isTransfersExpanded, setIsTransfersExpanded] = useState(true);
   const [isSelfServiceExpanded, setIsSelfServiceExpanded] = useState(false);

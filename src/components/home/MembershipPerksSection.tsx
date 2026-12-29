@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { MembershipPerkCard } from "./MembershipPerkCard";
 import type { MembershipPerkItem } from "./MembershipPerkCard";
+import { assetPath } from "@/lib/assetPath";
 
 const DEFAULT_PERKS: readonly MembershipPerkItem[] = [
   {
@@ -11,7 +12,7 @@ const DEFAULT_PERKS: readonly MembershipPerkItem[] = [
       "Get rewarded for using your debit card and earn a great rate with no monthly service fees.",
     ctaLabel: "Here's how it works",
     href: "#perk-bonus-savings",
-    imageSrc: "/images/perks/perk-1.jpg",
+    imageSrc: assetPath("/images/perks/perk-1.jpg"),
     imageAlt: "Smiling member holding a pink piggy bank",
     placeholderBgClass: "bg-gradient-to-br from-[#3f4650] via-[#2c333b] to-[#1e2329]",
   },
@@ -22,7 +23,7 @@ const DEFAULT_PERKS: readonly MembershipPerkItem[] = [
       "Manage USD accounts, schedule transfers, and track spending goals from anywhere with ease.",
     ctaLabel: "Explore features",
     href: "#perk-digital-banking",
-    imageSrc: "/images/perks/perk-2.jpg",
+    imageSrc: assetPath("/images/perks/perk-2.jpg"),
     imageAlt: "SUV with rooftop cargo box parked on a scenic mountain road",
     placeholderBgClass: "bg-gradient-to-br from-[#005a8d] via-[#1c4b68] to-[#162836]",
   },
@@ -33,7 +34,7 @@ const DEFAULT_PERKS: readonly MembershipPerkItem[] = [
       "Enjoy surcharge-free ATM access nationwide and personalized support for every financial milestone.",
     ctaLabel: "View member perks",
     href: "#perk-member-guidance",
-    imageSrc: "/images/perks/perk-3.jpg",
+    imageSrc: assetPath("/images/perks/perk-3.jpg"),
     imageAlt: "Two children playing in a sunny backyard water sprinkler",
     placeholderBgClass: "bg-gradient-to-br from-[#006b60] via-[#1a4946] to-[#18292b]",
   },
@@ -52,7 +53,7 @@ export interface MembershipPerksSectionProps {
  */
 export function MembershipPerksSection({
   heading = "Get more from your membership",
-  imageSrc = "/images/membership-bg.png",
+  imageSrc = assetPath("/images/membership-bg.png"),
   perks = DEFAULT_PERKS,
   children,
 }: MembershipPerksSectionProps) {

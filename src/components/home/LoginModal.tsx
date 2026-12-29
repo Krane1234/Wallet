@@ -12,6 +12,7 @@ import {
   Languages,
   X,
 } from "lucide-react";
+import { signInClient } from "@/lib/clientAuth";
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -80,31 +81,17 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
     setIsLoading(true);
     try {
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: username.trim(),
-          password,
-        }),
-      });
-
-      const data = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        error?: string;
-      } | null;
-
-      if (!response.ok || !data?.ok) {
-        setError(data?.error ?? "Invalid username or password.");
+      const result = await signInClient(username, password);
+      if (!result.ok) {
+        setError(result.error);
         return;
       }
 
       setPassword("");
       onClose();
       router.push("/dashboard");
-      router.refresh();
     } catch {
-      setError("Unable to reach the sign-in service. Please try again.");
+      setError("Unable to sign in right now. Please try again.");
     } finally {
       setIsLoading(false);
     }

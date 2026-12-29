@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { signOutClient } from "@/lib/clientAuth";
 import { DashboardMegaMenu } from "./DashboardMegaMenu";
 import { DASHBOARD_MEGA_MENUS } from "./dashboardMenuConfig";
 import { useDashboardData } from "./DashboardDataContext";
@@ -69,16 +70,12 @@ export function DashboardNavBar({
   const router = useRouter();
   const [isSigningOut, setIsSigningOut] = useState(false);
 
-  async function handleSignOut() {
+  function handleSignOut() {
     if (isSigningOut) return;
     setIsSigningOut(true);
-    try {
-      await fetch("/api/auth/logout", { method: "POST" });
-    } finally {
-      setIsSigningOut(false);
-      router.push("/");
-      router.refresh();
-    }
+    signOutClient();
+    setIsSigningOut(false);
+    router.push("/");
   }
   const navLabels: Record<string, string> = {
     accounts: copy.nav.accounts,

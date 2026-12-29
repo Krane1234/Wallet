@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArticleCard } from "./ArticleCard";
 import type { ArticleCardItem } from "./ArticleCard";
+import { assetPath } from "@/lib/assetPath";
 
 const DEFAULT_ARTICLES: readonly ArticleCardItem[] = [
   {
@@ -9,7 +10,7 @@ const DEFAULT_ARTICLES: readonly ArticleCardItem[] = [
     excerpt:
       "We appreciate your patience as we upgrade payment options. You can still stay on schedule using internal transfers, bill pay, or any local Solarity CU branch.",
     href: "#article-loan-payments",
-    imageSrc: "/images/articles/article-1.jpg",
+    imageSrc: assetPath("/images/articles/article-1.jpg"),
     imageAlt: "Person holding a payment card while using a laptop",
     accentBgClass: "bg-gradient-to-br from-slate-200 via-sky-100 to-teal-100",
   },
@@ -19,7 +20,7 @@ const DEFAULT_ARTICLES: readonly ArticleCardItem[] = [
     excerpt:
       "Setting aside a small amount each paycheck can create real peace of mind. Explore practical USD savings milestones you can start right from your dashboard.",
     href: "#article-emergency-fund",
-    imageSrc: "/images/articles/article-2.jpg",
+    imageSrc: assetPath("/images/articles/article-2.jpg"),
     imageAlt: "Digital security shield with a glowing padlock over a keyboard",
     accentBgClass:
       "bg-gradient-to-br from-orange-100 via-amber-50 to-slate-200",
@@ -30,7 +31,7 @@ const DEFAULT_ARTICLES: readonly ArticleCardItem[] = [
     excerpt:
       "From instant card alerts to strong passphrases and safe online checkouts, learn simple habits that help keep your Solarity CU accounts protected.",
     href: "#article-card-security",
-    imageSrc: "/images/articles/article-3.jpg",
+    imageSrc: assetPath("/images/articles/article-3.jpg"),
     imageAlt: "Credit Union Times Luminaries Awards 2026 recognition banner",
     accentBgClass: "bg-gradient-to-br from-teal-100 via-slate-100 to-sky-100",
   },

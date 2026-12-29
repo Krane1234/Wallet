@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
+import { DashboardAuthGuard } from "@/components/dashboard/DashboardAuthGuard";
 import { DashboardDataProvider } from "@/components/dashboard/DashboardDataContext";
 import { DashboardNavBar } from "@/components/dashboard/DashboardNavBar";
 
@@ -11,29 +9,21 @@ interface DashboardLayoutProps {
 
 /**
  * Shared protected layout for all /dashboard routes.
- * Verifies the signed HttpOnly session cookie on the server before rendering.
+ * Uses a client-side session guard so the app builds cleanly as a static export for GitHub Pages.
  */
-export default async function DashboardLayout({
-  children,
-}: DashboardLayoutProps) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  const session = verifySessionToken(token);
-
-  if (!session) {
-    redirect("/");
-  }
-
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
-    <DashboardDataProvider>
-      <div className="flex h-screen flex-col overflow-hidden bg-[#1c1c1e]">
-        {/* Sticky top navigation bar (desktop only) */}
-        <header className="relative z-40 hidden shrink-0 lg:block">
-          <DashboardNavBar />
-        </header>
+    <DashboardAuthGuard>
+      <DashboardDataProvider>
+        <div className="flex h-screen flex-col overflow-hidden bg-[#1c1c1e]">
+          {/* Sticky top navigation bar (desktop only) */}
+          <header className="relative z-40 hidden shrink-0 lg:block">
+            <DashboardNavBar />
+          </header>
 
-        {children}
-      </div>
-    </DashboardDataProvider>
+          {children}
+        </div>
+      </DashboardDataProvider>
+    </DashboardAuthGuard>
   );
 }

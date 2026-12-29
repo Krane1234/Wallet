@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SolarityFiveStarSeal } from "./SolarityFiveStarSeal";
+import { assetPath } from "@/lib/assetPath";
 
 interface AwardBadge {
   id: string;
@@ -13,43 +14,43 @@ interface AwardBadge {
 const DEFAULT_AWARDS: readonly AwardBadge[] = [
   {
     id: "award-1",
-    src: "/images/awards/award-1.png",
+    src: assetPath("/images/awards/award-1.png"),
     alt: "Readers' Choice Awards 2026 Winner badge",
     caption: "Voted best credit union",
   },
   {
     id: "award-6",
-    src: "/images/awards/award-6.png",
+    src: assetPath("/images/awards/award-6.png"),
     alt: "Readers' Choice Awards 2026 Winner badge",
     caption: "Voted best financial advisor/planner",
   },
   {
     id: "award-7",
-    src: "/images/awards/award-7.png",
+    src: assetPath("/images/awards/award-7.png"),
     alt: "Readers' Choice Awards 2026 Winner badge",
     caption: "Voted best home loan lender",
   },
   {
     id: "award-8",
-    src: "/images/awards/award-8.png",
+    src: assetPath("/images/awards/award-8.png"),
     alt: "Readers' Choice Awards 2026 Winner badge",
     caption: "Voted best auto loan provider",
   },
   {
     id: "award-3",
-    src: "/images/awards/award-3.png",
+    src: assetPath("/images/awards/award-3.png"),
     alt: "Best of Business Times 2026 ribbon badge",
     caption: "Voted best credit union",
   },
   {
     id: "award-2",
-    src: "/images/awards/award-2.png",
+    src: assetPath("/images/awards/award-2.png"),
     alt: "Best of Business Times 2026 ribbon badge",
     caption: "Voted best mortgage company",
   },
   {
     id: "award-4",
-    src: "/images/awards/award-4.png",
+    src: assetPath("/images/awards/award-4.png"),
     alt: "Top 500 laurel wreath award badge",
     caption:
       "Named one of America's top 500 regional banks & credit unions by Newsweek",
