@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+:root {
+  --brand-orange: #ea580c;
+  --brand-orange-hover: #c2410c;
+  --brand-orange-soft: #fff7ed;
+  --brand-blue: #0077b6;
+  --brand-blue-dark: #005a8d;
+  --brand-teal: #00a896;
+  --brand-teal-dark: #008677;
+  --brand-amber: #facc15;
+  --brand-amber-soft: #fef9c3;
+  --brand-slate: #2d333b;
+
+  --surface-canvas: #f8fafc;
+  --surface-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-default: #e2e8f0;
+}
+
+@theme inline {
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-orange-hover: var(--brand-orange-hover);
+  --color-brand-orange-soft: var(--brand-orange-soft);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-blue-dark: var(--brand-blue-dark);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-dark: var(--brand-teal-dark);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-amber-soft: var(--brand-amber-soft);
+  --color-brand-slate: var(--brand-slate);
+
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-card: var(--surface-card);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-default: var(--border-default);
+
+  --font-sans: var(--font-roboto), "Roboto", "Segoe UI", system-ui,
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-family: var(--font-sans);
+    font-size: 30px;
+    font-weight: 700;
+  }
+}
+
+:not(input):not(textarea):not(select):focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Dashboard dark mode (scoped via data-theme="dark" on <html>) */
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-\[\#ffffff\],
+html[data-theme="dark"] .bg-surface-card {
+  background-color: #181a1f !important;
+}
+
+html[data-theme="dark"] .bg-slate-50,
+html[data-theme="dark"] .bg-slate-50\/70 {
+  background-color: #23262d !important;
+}
+
+html[data-theme="dark"] .text-\[\#1c1c1e\],
+html[data-theme="dark"] .text-text-primary,
+html[data-theme="dark"] .text-\[\#22252A\] {
+  color: #f3f4f6 !important;
+}
+
+html[data-theme="dark"] .text-\[\#374151\],
+html[data-theme="dark"] .text-\[\#4b5563\],
+html[data-theme="dark"] .text-\[\#6b7280\],
+html[data-theme="dark"] .text-text-secondary {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-300,
+html[data-theme="dark"] .border-border-default {
+  border-color: #323640 !important;
+}
+
+html[data-theme="dark"] .divide-slate-200 > :not(:last-child),
+html[data-theme="dark"] .divide-border-default > :not(:last-child) {
+  border-color: #323640 !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #23262d !important;
+  color: #f3f4f6 !important;
+  border-color: #404652 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .hover\:bg-slate-50:hover,
+html[data-theme="dark"] .hover\:bg-slate-100:hover {
+  background-color: #2b2f38 !important;
+}
