@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --font-roboto: "Roboto";
   --brand-orange: #ea580c;
   --brand-orange-hover: #c2410c;
   --brand-orange-soft: #fff7ed;
