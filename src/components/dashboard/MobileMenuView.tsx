@@ -271,7 +271,7 @@ export function MobileMenuView({
     setIsSigningOut(true);
     signOutClient();
     setIsSigningOut(false);
-    router.push("/");
+    router.replace("/");
   }
   const [isTransfersExpanded, setIsTransfersExpanded] = useState(true);
   const [isSelfServiceExpanded, setIsSelfServiceExpanded] = useState(false);

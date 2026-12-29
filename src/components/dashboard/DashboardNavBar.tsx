@@ -75,7 +75,7 @@ export function DashboardNavBar({
     setIsSigningOut(true);
     signOutClient();
     setIsSigningOut(false);
-    router.push("/");
+    router.replace("/");
   }
   const navLabels: Record<string, string> = {
     accounts: copy.nav.accounts,

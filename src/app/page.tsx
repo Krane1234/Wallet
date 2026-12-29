@@ -16,6 +16,7 @@ import { BankingSolutionsSection } from "@/components/home/BankingSolutionsSecti
 import { ClosingSection } from "@/components/home/ClosingSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import { HomeAuthRedirect } from "@/components/home/HomeAuthRedirect";
 
 const DEMO_ANNOUNCEMENTS: readonly Announcement[] = [
   {
@@ -39,6 +40,7 @@ const DEMO_ANNOUNCEMENTS: readonly Announcement[] = [
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-surface-canvas">
+      <HomeAuthRedirect />
       {/* Expandable Alert Banners (scroll away) */}
       <section aria-label="Member announcements">
         {DEMO_ANNOUNCEMENTS.map((announcement) => (

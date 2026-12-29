@@ -89,7 +89,7 @@ export function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
       setPassword("");
       onClose();
-      router.push("/dashboard");
+      router.replace("/dashboard");
     } catch {
       setError("Unable to sign in right now. Please try again.");
     } finally {
